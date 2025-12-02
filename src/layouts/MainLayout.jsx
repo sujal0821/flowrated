@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Settings, Phone } from 'lucide-react';
+import { LayoutDashboard, Phone } from 'lucide-react';
 import styles from './MainLayout.module.css';
 
 const MainLayout = () => {
@@ -18,28 +18,19 @@ const MainLayout = () => {
     <div className={styles.container}>
       <aside className={styles.sidebar}>
         <div className={styles.logo}>
-          <Phone size={24} color="#6366f1" />
-          Flowrated
+          <img src="/logo.png" alt="Flowrated" className={styles.logoImage} />
         </div>
         <nav className={styles.nav}>
-          <NavLink 
-            to="/" 
-            className={({ isActive }) => 
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
               `${styles.navItem} ${isActive ? styles.navItemActive : ''}`
             }
           >
             <LayoutDashboard size={20} />
             Dashboard
           </NavLink>
-          <NavLink 
-            to="/settings" 
-            className={({ isActive }) => 
-              `${styles.navItem} ${isActive ? styles.navItemActive : ''}`
-            }
-          >
-            <Settings size={20} />
-            Settings
-          </NavLink>
+
         </nav>
       </aside>
       <main className={styles.main}>

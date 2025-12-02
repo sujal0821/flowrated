@@ -18,16 +18,15 @@
 }
 
 .logo {
-    font-size: 1.5rem;
-    font-weight: 700;
     margin-bottom: var(--space-8);
-    background: var(--primary-gradient);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+}
+
+.logoImage {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
 }
 
 .nav {

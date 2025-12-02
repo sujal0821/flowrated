@@ -17,28 +17,23 @@ const Dashboard = () => {
         spreadsheetId: ''
     });
 
-    // Load default sheet URL from settings to pre-fill
+    // Load default sheet ID from env
     useEffect(() => {
         if (isModalOpen) {
-            const savedSettings = localStorage.getItem('flowrated_settings');
-            if (savedSettings) {
-                const { sheetUrl } = JSON.parse(savedSettings);
-                if (sheetUrl) {
-                    // Try to extract ID if it's a full URL
-                    const idMatch = sheetUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
-                    setCampaignData(prev => ({
-                        ...prev,
-                        spreadsheetId: idMatch ? idMatch[1] : sheetUrl
-                    }));
-                }
+            const envSheetId = import.meta.env.VITE_GOOGLE_SHEET_ID;
+            if (envSheetId) {
+                setCampaignData(prev => ({
+                    ...prev,
+                    spreadsheetId: envSheetId
+                }));
             }
         }
     }, [isModalOpen]);
 
     const handleOpenModal = () => {
-        const savedSettings = localStorage.getItem('flowrated_settings');
-        if (!savedSettings || !JSON.parse(savedSettings).webhookUrl) {
-            setToast({ type: 'error', message: 'Please configure Webhook URL in Settings first!' });
+        const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
+        if (!webhookUrl) {
+            setToast({ type: 'error', message: 'Webhook URL not configured in environment!' });
             return;
         }
         setIsModalOpen(true);
@@ -55,8 +50,7 @@ const Dashboard = () => {
             return;
         }
 
-        const savedSettings = localStorage.getItem('flowrated_settings');
-        const { webhookUrl } = JSON.parse(savedSettings);
+        const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
 
         setLoading(true);
         try {
